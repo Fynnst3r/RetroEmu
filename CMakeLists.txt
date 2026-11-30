@@ -1,23 +1,22 @@
 cmake_minimum_required(VERSION 3.22)
-project(RetroEmu)
+project (RetroEmu)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(RetroEmu)
+set(MAIN main.cpp)
+file(GLOB_RECURSE SRC src/*.cpp)
 
-target_sources(RetroEmu
+add_executable(${PROJECT_NAME} ${MAIN} ${SRC})
+
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
+target_compile_options(${PROJECT_NAME} PRIVATE -Wextra -Werror -Wall)
+
+target_include_directories(${PROJECT_NAME}
   PRIVATE
-    main.cpp
+    inc
 )
 
-target_sources(RetroEmu
-  PRIVATE
-    srcs
-)
+find_package(SDL2 2.0.7 #[[ Don't know if and what  COMPONENTS needed ]] REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${SDL2_LIBRARIES})
 
-include_directories(inc)
-
-
-find_library(SDL2, PRIVATE 2.7)
-
-link_libraries(SDL2::SDL2)
+target_include_directories(${PROJECT_NAME} PRIVATE ${SDL2_INCLUDE_DIRS})

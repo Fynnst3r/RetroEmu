@@ -1,21 +1,20 @@
 Diagnostics:
   UnusedIncludes: Strict
-  MissingIncludes: Strict
+  MissingIncludes: None
 
   ClangTidy:
     Add: [bugprone-*, performance-*, modernize-*]
     Remove:
       - bugprone-easily-swappable-parameters
       - bugprone-multi-level-implicit-pointer-conversion
+      - performance-enum-size
       - modernize-use-trailing-return-type
       - modernize-use-auto
+      - modernize-avoid-c-arrays
+      - modernize-loop-convert
       - modernize-use-override
-    
-
-CompileFlags:
-  Compiler: c++
-  Add: [-Wextra, -Werror, -Wall, -Iinc, -Iincs, -Iincludes, -Iinclude]
-  BuiltinHeaders: QueryDriver
+    CheckOptions:
+      performance-inefficient-string-concatenation.StrictMode: false
 
 InlayHints:
   DefaultArguments: true
@@ -25,7 +24,7 @@ Hover:
   ShowAKA: true
 
 Style:
-  QuotedHeaders: ["incs/.*", "inc/.*", "includes/.*", "include/.*"]
+  QuotedHeaders: "inc/.*"
 
 Documentation:
   CommentFormat: Doxygen
