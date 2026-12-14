@@ -3,6 +3,14 @@
 
 #define todo(msg) assert(false && "Todo:" msg)
 
+Types::VRAM MemoryMap::_vram{};
+Types::WRAM MemoryMap::_wram0{};
+Types::WRAM MemoryMap::_wramX{};
+Types::OAM MemoryMap::_oam{};
+Types::IORegisters MemoryMap::_io{};
+Types::HRAM MemoryMap::_hram{};
+Types::IE MemoryMap::_ie{};
+
 Types::Byte MemoryMap::read(Types::Address address)
 {
     switch (address >> 12)
@@ -29,7 +37,6 @@ Types::Byte MemoryMap::read(Types::Address address)
         if (address <= 0xFF7F) return MemoryMap::_io[address & 0x007F];
         if (address <= 0xFFFE) return MemoryMap::_hram[address & 0x007F];
         return MemoryMap::_ie[0];
-
     default: assert(false && "unreachable");
     }
 }
@@ -67,7 +74,6 @@ void MemoryMap::write(Types::Address address, Types::Byte value)
         else
             MemoryMap::_ie[0] = value;
         break;
-
     default: assert(false && "unreachable");
     }
 }
