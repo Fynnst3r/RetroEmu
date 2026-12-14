@@ -12,7 +12,7 @@ int main()
         "Test", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1024, 1024, SDL_WINDOW_SHOWN
     );
 
-    if (!window)
+    if (window == nullptr)
     {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Window creation failed: %s", SDL_GetError());
         SDL_Quit();

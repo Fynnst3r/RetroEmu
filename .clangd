@@ -3,16 +3,21 @@ Diagnostics:
   MissingIncludes: None
 
   ClangTidy:
-    Add: [bugprone-*, performance-*, modernize-*]
+    Add: [ bugprone-*, readability-* ]
     Remove:
       - bugprone-easily-swappable-parameters
       - bugprone-multi-level-implicit-pointer-conversion
-      - performance-enum-size
-      - modernize-use-trailing-return-type
-      - modernize-use-auto
-      - modernize-avoid-c-arrays
-      - modernize-loop-convert
-      - modernize-use-override
+      - bugprone-implicit-widening-of-multiplication-result
+      - bugprone-reserved-identifier
+      - bugprone-branch-clone
+      - readability-braces-around-statements
+      - readability-function-size 
+      - readability-redundant-member-init
+      - readability-redundant-string-init
+      - readability-identifier-length
+      - readability-magic-numbers
+      - readability-inconsistent-ifelse-braces
+      - readability-function-cognitive-complexity
     CheckOptions:
       performance-inefficient-string-concatenation.StrictMode: false
 

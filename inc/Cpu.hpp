@@ -5,22 +5,19 @@
 class Cpu
 {
   private:
-    // general registers
-    uint8_t a;
-    uint8_t b;
-    uint8_t c;
-    uint8_t d;
-    uint8_t e;
-    uint8_t h;
-    uint8_t l;
+    // general purpose registers
+    uint8_t _a, _b, _c, _d, _e, _h, _l;
 
-    // program counter, stack pointer
-    uint16_t pc;
-    uint16_t sp;
+    // program counter
+    uint16_t _pc;
+    // stack pointer
+    uint16_t _sp;
 
-    // master clock, system clock is 1/4 the frequency of Master Clock.
-    float clockSpeed = 4.194304; // MHz, This is the DMG speed (OG GAMEBOY) GBC is
-                                 // up to 8.388608 MHz
+    /// @brief master clock, system clock is 1/4 the frequency of Master Clock.
+    /// @details in MHz, This is the DMG speed (OG GAMEBOY) GBC is
+    /// up to 8.388608 MHz
+    static constexpr float clockSpeed = 4.194304;
+
   public:
     Cpu();
     ~Cpu();
