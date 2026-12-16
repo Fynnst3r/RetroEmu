@@ -80,13 +80,13 @@ namespace MemoryMap
         template<std::size_t Nm>
         using ByteArray = std::array<Byte, Nm>;
 
-        constexpr std::size_t KIB(std::size_t a)
+        constexpr std::size_t KiB(std::size_t a)
         {
             return a * 1024;
         }
 
-        constexpr std::size_t VRAM_SIZE = KIB(8);
-        constexpr std::size_t WRAM_SIZE = KIB(4);
+        constexpr std::size_t VRAM_SIZE = KiB(8);
+        constexpr std::size_t WRAM_SIZE = KiB(4);
         constexpr std::size_t OAM_SIZE = 160;
         constexpr std::size_t HRAM_SIZE = 127;
         constexpr std::size_t IO_SIZE = 128;
