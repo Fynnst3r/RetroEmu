@@ -68,7 +68,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
-class Cardridge;
+#include <vector>
 
 namespace MemoryMap
 {
@@ -79,6 +79,8 @@ namespace MemoryMap
 
         template<std::size_t Nm>
         using ByteArray = std::array<Byte, Nm>;
+
+        using ByteVector = std::vector<Byte>;
 
         constexpr std::size_t KiB(std::size_t a)
         {
