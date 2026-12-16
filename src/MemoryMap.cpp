@@ -1,12 +1,8 @@
 #include "MemoryMap.hpp"
+#include "Utils.hpp"
+
 #include <cassert>
 #include <exception>
-
-# ifdef FAIL_ON_TODO
-#define todo(msg) assert(false && "Todo:" msg)
-#else
-    #define todo(msg) (void)msg
-#endif
 
 namespace MemoryMap
 {
