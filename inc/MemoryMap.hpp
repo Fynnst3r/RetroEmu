@@ -108,6 +108,11 @@ namespace MemoryMap
         using IE = ByteArray<IE_SIZE>;
     }
 
+    namespace Addresses {
+        // $FF00 — JOYP: Joypad
+        constexpr Types::Address JOYP = 0xFF00;
+    }
+
     void create();
 
     Types::Byte read(Types::Address address);
