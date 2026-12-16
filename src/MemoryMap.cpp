@@ -2,7 +2,11 @@
 #include <cassert>
 #include <exception>
 
+# ifdef FAIL_ON_TODO
 #define todo(msg) assert(false && "Todo:" msg)
+#else
+    #define todo(msg) (void)msg
+#endif
 
 namespace MemoryMap
 {
@@ -42,6 +46,7 @@ namespace MemoryMap
             g_io = {};
             g_hram = {};
             g_ie = {};
+            todo("Create the Cartridge based on the game");
         }
     }
 
