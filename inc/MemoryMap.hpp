@@ -70,58 +70,44 @@
 #include <cstdint>
 class Cardridge;
 
-namespace Types
+namespace MemoryMap
 {
-    using Byte = std::uint8_t;
-    using Address = std::uint16_t;
-
-    template<std::size_t Nm>
-    using ByteArray = std::array<Byte, Nm>;
-
-    constexpr std::size_t KIB(std::size_t a)
+    namespace Types
     {
-        return a * 1024;
+        using Byte = std::uint8_t;
+        using Address = std::uint16_t;
+
+        template<std::size_t Nm>
+        using ByteArray = std::array<Byte, Nm>;
+
+        constexpr std::size_t KIB(std::size_t a)
+        {
+            return a * 1024;
+        }
+
+        constexpr std::size_t VRAM_SIZE = KIB(8);
+        constexpr std::size_t WRAM_SIZE = KIB(4);
+        constexpr std::size_t OAM_SIZE = 160;
+        constexpr std::size_t HRAM_SIZE = 127;
+        constexpr std::size_t IO_SIZE = 128;
+        constexpr std::size_t IE_SIZE = 1;
+
+        // $8000-$9FFF: Video RAM
+        using VRAM = ByteArray<VRAM_SIZE>;
+        // $C000-$CFFF and $D000-$DFFF: Work RAM
+        using WRAM = ByteArray<WRAM_SIZE>;
+        // $FE00-$FE9F: Object Attribute Memory
+        using OAM = ByteArray<OAM_SIZE>;
+        // $FF00-$FF7F: Input-Output-Register
+        using IORegisters = ByteArray<IO_SIZE>;
+        // $FF80-$FFFE: High RAM
+        using HRAM = ByteArray<HRAM_SIZE>;
+        // $FFFF: interupt enabled
+        using IE = ByteArray<IE_SIZE>;
     }
 
-    constexpr std::size_t VRAM_SIZE = KIB(8);
-    constexpr std::size_t WRAM_SIZE = KIB(4);
-    constexpr std::size_t OAM_SIZE = 160;
-    constexpr std::size_t HRAM_SIZE = 127;
-    constexpr std::size_t IO_SIZE = 128;
-    constexpr std::size_t IE_SIZE = 1;
+    void create();
 
-    // $8000-$9FFF: Video RAM
-    using VRAM = ByteArray<VRAM_SIZE>;
-    // $C000-$CFFF and $D000-$DFFF: Work RAM
-    using WRAM = ByteArray<WRAM_SIZE>;
-    // $FE00-$FE9F: Object Attribute Memory
-    using OAM = ByteArray<OAM_SIZE>;
-    // $FF00-$FF7F: Input-Output-Register
-    using IORegisters = ByteArray<IO_SIZE>;
-    // $FF80-$FFFE: High RAM
-    using HRAM = ByteArray<HRAM_SIZE>;
-    // $FFFF: interupt enabled
-    using IE = ByteArray<IE_SIZE>;
-}
-
-class MemoryMap
-{
-  private:
-    // Cardridge                      $0000-$3FFF
-    // Cardridge                      $4000-$7FFF
-    static Types::VRAM _vram;      // $8000-$9FFF
-    static Types::WRAM _wram0;     // $C000-$CFFF
-    static Types::WRAM _wramX;     // $D000-$DFFF In CGB mode, switchable bank 1-7
-    // Echo RAM                       $E000-$FDFF
-    static Types::OAM _oam;        // $FE00-$FE9F
-    static Types::IORegisters _io; // $FF00-$FF7F
-    static Types::HRAM _hram;      // $FF80-$FFFE
-    static Types::IE _ie;          // $FFFF-$FFFF interupt enables register
-
-  public:
-    MemoryMap() = delete;
-    ~MemoryMap() = delete;
-
-    static Types::Byte read(Types::Address address);
-    static void write(Types::Address address, Types::Byte value);
+    Types::Byte read(Types::Address address);
+    void write(Types::Address address, Types::Byte value);
 };
