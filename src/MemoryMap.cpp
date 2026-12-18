@@ -35,18 +35,11 @@ namespace MemoryMap
         if (!g_created)
         {
             g_created = true;
-            g_vram = {};
-            g_wram0 = {};
-            g_wramX = {};
-            g_oam = {};
-            g_io = {};
-            g_hram = {};
-            g_ie = {};
             todo("Create the Cartridge based on the game");
         }
     }
 
-    Types::Byte read(Types::Address address)
+    Types::Byte &read(Types::Address address)
     {
         if (!g_created) throw NotCreated();
         switch (address >> 12)

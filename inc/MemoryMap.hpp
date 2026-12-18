@@ -65,10 +65,8 @@
 /// $FF6C       |       CGB      | Object priority mode
 /// $FF70       |       CGB      | WRAM Bank Select
 
-#include <array>
 #include <cstddef>
 #include <cstdint>
-#include <vector>
 
 namespace MemoryMap
 {
@@ -78,9 +76,7 @@ namespace MemoryMap
         using Address = std::uint16_t;
 
         template<std::size_t Nm>
-        using ByteArray = std::array<Byte, Nm>;
-
-        using ByteVector = std::vector<Byte>;
+        using ByteArray = Byte[Nm];
 
         constexpr std::size_t KiB(std::size_t a)
         {
@@ -108,13 +104,60 @@ namespace MemoryMap
         using IE = ByteArray<IE_SIZE>;
     }
 
-    namespace Addresses {
-        // $FF00 — JOYP: Joypad
-        constexpr Types::Address JOYP = 0xFF00;
-    }
+    enum Addresses : Types::Address
+    {
+        // $FF00    JOYP: Joypad
+        JOYP = 0xFF00,
+        // $FF10	AUD1SWEEP
+        AUD1SWEEP = 0xFF10,
+        // $FF11	AUD1LEN
+        AUD1LEN = 0xFF11,
+        // $FF12	AUD1ENV
+        AUD1ENV = 0xFF12,
+        // $FF13	AUD1LOW
+        AUD1LOW = 0xFF13,
+        // $FF14	AUD1HIGH
+        AUD1HIGH = 0xFF14,
+        // $FF16	AUD2LEN
+        AUD2LEN = 0xFF16,
+        // $FF17	AUD2ENV
+        AUD2ENV = 0xFF17,
+        // $FF18	AUD2LOW
+        AUD2LOW = 0xFF18,
+        // $FF19	AUD2HIGH
+        AUD2HIGH = 0xFF19,
+        // $FF1A	AUD3ENA
+        AUD3ENA = 0xFF1A,
+        // $FF1B	AUD3LEN
+        AUD3LEN = 0xFF1B,
+        // $FF1C	AUD3LEVEL
+        AUD3LEVEL = 0xFF1C,
+        // $FF1D	AUD3LOW
+        AUD3LOW = 0xFF1D,
+        // $FF1E	AUD3HIGH
+        AUD3HIGH = 0xFF1E,
+        // $FF20	AUD4LEN
+        AUD4LEN = 0xFF20,
+        // $FF21	AUD4ENV
+        AUD4ENV = 0xFF21,
+        // $FF22	AUD4POLY
+        AUD4POLY = 0xFF22,
+        // $FF23	AUD4GO
+        AUD4GO = 0xFF23,
+        // $FF24	AUDVOL
+        AUDVOL = 0xFF24,
+        // $FF25	AUDTERM
+        AUDTERM = 0xFF25,
+        // $FF26	AUDENA
+        AUDENA = 0xFF26,
+        // FF30–FF3F — Wave pattern RAM
+        AUDWAVE = 0xFF30,
+    };
 
     void create();
 
-    Types::Byte read(Types::Address address);
+    Types::Byte &read(Types::Address address);
     void write(Types::Address address, Types::Byte value);
 };
+
+typedef MemoryMap::Types::Address MemAddr;
