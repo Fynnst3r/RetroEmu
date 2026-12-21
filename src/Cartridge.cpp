@@ -1,0 +1,60 @@
+#include <filesystem>
+#include <fstream>
+
+#include "Cartridge.hpp"
+#include "Error.hpp"
+#include "Utils.hpp"
+
+unsigned pow2ceil(unsigned n)
+{
+    --n;
+    n |= n >> 1;
+    n |= n >> 2;
+    n |= n >> 4;
+    n |= n >> 8;
+    ++n;
+
+    return n;
+}
+
+Cartridge::Cartridge(const char *romfile)
+{
+    std::ifstream file(romfile, std::ios_base::binary | std::ios_base::in);
+
+    if (!file.is_open()) throw FailedToOpen();
+
+    char buffer[0x0150] = {};
+    file.read(buffer, 0x0150);
+
+    const CartridgeHeader header = *reinterpret_cast<const CartridgeHeader *>(buffer + 0x0100);
+
+    Address rambanks = 0;
+    switch (header.ram_size)
+    {
+    case 0x0:
+        rambanks = header.cartridge_type == CartridgeType::MBC2
+                || header.cartridge_type == CartridgeType::MBC2_BATTERY
+            ? 1
+            : 0;
+        break;
+    case 0x2: rambanks = 1; break;
+    case 0x3: rambanks = 4; break;
+    case 0x4: rambanks = 16; break;
+    case 0x5: rambanks = 8; break;
+    default: throw UnknownRamSize();
+    }
+
+    const auto file_size = std::filesystem::file_size(romfile);
+    const auto rombanks = std::max<Address>(pow2ceil(file_size / Mem::RomBankSize), {2});
+
+    // depends only on if gbc or not (I dont want to support gbc for the moment)
+    const Address wrambanks = 2;
+
+    switch (header.cartridge_type)
+    {
+    case CartridgeType::ROM:
+    case CartridgeType::ROM_RAM:
+    case CartridgeType::ROM_RAM_BATTERY: _mbc = new NoMBC(rambanks, rombanks, wrambanks);
+    default: todo("The other MBCS");
+    }
+}
