@@ -10,6 +10,7 @@ Diagnostics:
       - bugprone-implicit-widening-of-multiplication-result
       - bugprone-reserved-identifier
       - bugprone-branch-clone
+      - bugprone-assignment-in-if-condition
       - readability-braces-around-statements
       - readability-function-size 
       - readability-redundant-member-init

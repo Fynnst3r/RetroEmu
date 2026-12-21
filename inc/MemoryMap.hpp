@@ -106,6 +106,8 @@ namespace MemoryMap
 
     enum Addresses : Types::Address
     {
+        // You're sure this belongs here?
+        // I mean the rest is just audio, but this single thing is not
         // $FF00    JOYP: Joypad
         JOYP = 0xFF00,
         // $FF10	AUD1SWEEP
@@ -150,14 +152,14 @@ namespace MemoryMap
         AUDTERM = 0xFF25,
         // $FF26	AUDENA
         AUDENA = 0xFF26,
-        // FF30–FF3F — Wave pattern RAM
+        // FF30-FF3F — Wave pattern RAM
         AUDWAVE = 0xFF30,
     };
 
     void create();
 
-    Types::Byte &read(Types::Address address);
+    [[nodiscard]] Types::Byte &read(Types::Address address);
     void write(Types::Address address, Types::Byte value);
 };
 
-typedef MemoryMap::Types::Address MemAddr;
+using MemAddr = MemoryMap::Types::Address;

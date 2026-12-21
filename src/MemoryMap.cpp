@@ -1,8 +1,6 @@
 #include "MemoryMap.hpp"
+#include "Error.hpp"
 #include "Utils.hpp"
-
-#include <cassert>
-#include <exception>
 
 namespace MemoryMap
 {
@@ -22,14 +20,6 @@ namespace MemoryMap
         Types::IE g_ie;          // $FFFF-$FFFF interupt enables register
     }
 
-    class NotCreated : std::exception
-    {
-        [[nodiscard]] const char *what() const noexcept override
-        {
-            return "MemoryMap is not created yet, call `MemoryMap::create` first";
-        }
-    };
-
     void create()
     {
         if (!g_created)
@@ -39,7 +29,7 @@ namespace MemoryMap
         }
     }
 
-    Types::Byte &read(Types::Address address)
+    [[nodiscard]] Types::Byte &read(Types::Address address)
     {
         if (!g_created) throw NotCreated();
         switch (address >> 12)
