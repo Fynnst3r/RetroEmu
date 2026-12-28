@@ -158,7 +158,7 @@ namespace MemoryMap
 
     void create();
 
-    [[nodiscard]] Types::Byte &read(Types::Address address);
+    [[nodiscard]] Types::Byte read(Types::Address address);
     void write(Types::Address address, Types::Byte value);
 };
 

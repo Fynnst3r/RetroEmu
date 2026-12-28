@@ -54,7 +54,7 @@ Cartridge::Cartridge(const char *romfile)
     {
     case CartridgeType::ROM:
     case CartridgeType::ROM_RAM:
-    case CartridgeType::ROM_RAM_BATTERY: _mbc = new NoMBC(rambanks, rombanks, wrambanks);
+    case CartridgeType::ROM_RAM_BATTERY: _mbc = new NoMBC(rambanks, rombanks, wrambanks); break;
     default: todo("The other MBCS");
     }
 }

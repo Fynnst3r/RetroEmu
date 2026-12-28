@@ -102,12 +102,15 @@ struct CartridgeHeader
 
 static_assert(sizeof(CartridgeHeader) == 80, "The cartridge header must be exactly 80 bytes");
 
-
 class Cartridge
 {
   public:
     Cartridge(const char *romfile);
-    ~Cartridge();
+    ~Cartridge() = default;
+
+    void write(Address address, Byte value) { this->_mbc->write(address, value); }
+
+    [[nodiscard]] Byte read(Address address) { return this->_mbc->read(address); }
 
   private:
     MBC *_mbc;
