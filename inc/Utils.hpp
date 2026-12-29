@@ -1,5 +1,5 @@
 #include <cassert>
 
-#define unreachable() assert(false && __FILE__ ": Encountered unreachable")
+#define unreachable() assert(false && "THIS IS UNREACHABLE")
 
-# define todo(msg) assert(false && ("Todo in " __FILE__ ": " msg))
+# define todo(msg) assert(false && ("Todo: " msg))

@@ -156,7 +156,8 @@ namespace MemoryMap
         AUDWAVE = 0xFF30,
     };
 
-    void create();
+    void create(const char *romfile);
+    void destroy();
 
     [[nodiscard]] Types::Byte read(Types::Address address);
     void write(Types::Address address, Types::Byte value);

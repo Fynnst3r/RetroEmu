@@ -25,4 +25,13 @@ class UnknownRamSize : std::exception
     }
 };
 
+class UnknownRomSize : std::exception
+{
+  public:
+    [[nodiscard]] const char *what() const noexcept override
+    {
+        return "Unknown value for field `rom size` in cartridge header";
+    }
+};
+
 #endif
