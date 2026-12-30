@@ -1,5 +1,6 @@
 // #include <filesystem>
 #include <fstream>
+#include <iostream>
 
 #include "Cartridge.hpp"
 #include "Error.hpp"
@@ -27,6 +28,8 @@ Cartridge::Cartridge(const char *romfile)
     file.read(buffer, 0x0150);
 
     const CartridgeHeader header = *reinterpret_cast<const CartridgeHeader *>(buffer + 0x0100);
+
+    std::cout << header << std::endl;
 
     unsigned short rambanks = 0;
     switch (header.ram_size)
