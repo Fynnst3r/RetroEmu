@@ -76,22 +76,31 @@ struct CartridgeHeader
     std::uint8_t rom_size;
 
     // If the cartridge type does not include RAM, should be set to 0
-    // | Code| SRAM size   | Comment                       |
-    // |:----|:------------|:------------------------------|
-    // | $00 | 0           | No RAM                        |
-    // | $01 | -           | Unused (and therefor unknown) |
-    // | $02 | 8 KiB       | 1 bank                        |
-    // | $03 | 32 KiB      | 4 banks of 8 KiB each         |
-    // | $04 | 128 KiB     | 16 banks of 8 KiB each        |
-    // | $05 | 64 KiB      | 8 banks of 8 KiB each         |
+    // | Code| SRAM size   | Comment                        |
+    // |:----|:------------|:-------------------------------|
+    // | $00 | 0           | No RAM                         |
+    // | $01 | -           | Unused (and therefore unknown) |
+    // | $02 | 8 KiB       | 1 bank                         |
+    // | $03 | 32 KiB      | 4 banks of 8 KiB each          |
+    // | $04 | 128 KiB     | 16 banks of 8 KiB each         |
+    // | $05 | 64 KiB      | 8 banks of 8 KiB each          |
     std::uint8_t ram_size;
     std::uint8_t destination_code;
     std::uint8_t old_licensee_code;
     std::uint8_t ROM_version;
 
     // The boot ROM verifies this checksum.
-    // If the byte at $014D does not match the lower 8 bits of checksum,
+    // If the `header_checksum` does not match the lower 8 bits of checksum,
     // the boot ROM will lock up and the program in the cartridge won't run.
+    // 
+    // The checksum gets calculated like this:
+    // ```C
+    // uint8_t checksum = 0;
+    // for (uint16_t address = 0x0134; address <= 0x014C; address++) {
+    //     checksum = checksum - rom[address] - 1;
+    // }
+    // ```
+    // that's the header from the `title` till the `ROM_version`
     std::uint8_t header_checksum;
 
     // These bytes contain a 16-bit (big-endian) checksum simply computed as the sum
