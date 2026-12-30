@@ -37,7 +37,7 @@ struct AssertionCTX
 {
     std::cerr << "\033[1m" << ctx.file << ':' << ctx.line << ": \033[22;31merror:\033[0m "
               << ctx.msg << std::endl;
-    exit(128); // whatever
+    std::abort();
 }
 
 #define unreachable() assert_always(false, "THIS IS UNREACHABLE")
